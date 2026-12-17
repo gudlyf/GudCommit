@@ -25,6 +25,7 @@ jobs:
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: '1.27.x'
+          check-latest: true
           cache-dependency-path: golang/go.sum
       - name: Download deps
         run: cd golang && make deps
@@ -40,6 +41,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: '1.27.x'
+          check-latest: true
           cache-dependency-path: golang/go.sum
       - name: Run go fmt
         run: cd golang && make fmt && git diff --exit-code || (echo "Code is not properly formatted. Please run 'make fmt' and commit the changes." && git diff && exit 1)
@@ -55,6 +57,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: '1.27.x'
+          check-latest: true
           cache-dependency-path: golang/go.sum
       - name: Install tools
         run: |
@@ -79,6 +82,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: '1.27.x'
+          check-latest: true
           cache-dependency-path: golang/go.sum
       - name: Run tests
         run: cd golang && make test
@@ -94,6 +98,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: '1.27.x'
+          check-latest: true
           cache-dependency-path: golang/go.sum
       - name: govulncheck
         run: cd golang && go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 ./...
@@ -109,6 +114,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: '1.27.x'
+          check-latest: true
           cache-dependency-path: golang/go.sum
       - name: Build all
         run: |
